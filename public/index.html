@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dhani Finance — Fast & Reliable Loan Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --black: #0a0a0a;
+  --dark: #141414;
+  --darker: #1a1a1a;
+  --accent: #ff6b35;
+  --accent-light: #ff8c5a;
+  --accent-dark: #e55a2b;
+  --white: #ffffff;
+  --gray-100: #f5f5f5;
+  --gray-300: #d4d4d4;
+  --gray-500: #737373;
+  --gray-700: #404040;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--black);
+  color: var(--gray-300);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+/* ─── NAVBAR ─── */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 20px 0;
+  transition: all .3s;
+}
+.navbar.scrolled {
+  background: rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(20px);
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255,255,255,.05);
+}
+.navbar .container {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.6rem; font-weight: 700;
+  color: var(--white);
+  text-decoration: none;
+  letter-spacing: -1px;
+}
+.logo span { color: var(--accent); }
+.nav-links { display: flex; gap: 36px; align-items: center; list-style: none; }
+.nav-links a {
+  color: var(--gray-500); text-decoration: none;
+  font-size: 0.9rem; font-weight: 500;
+  transition: color .3s;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-cta {
+  background: var(--accent);
+  color: var(--white) !important;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-weight: 600 !important;
+  transition: all .3s;
+}
+.nav-cta:hover {
+  background: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(255,107,53,.3);
+}
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  background: none; border: none; cursor: pointer;
+}
+.hamburger span {
+  width: 24px; height: 2px; background: var(--white);
+  transition: .3s;
+}
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 120px 0 80px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%; right: -30%;
+  width: 1000px; height: 1000px;
+  background: radial-gradient(circle, rgba(255,107,53,.15) 0%, transparent 60%);
+  animation: pulse 8s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.2); opacity: 0.8; }
+}
+.hero-grid {
+  display: grid; grid-template-columns: 1.2fr 1fr;
+  gap: 80px; align-items: center;
+  position: relative; z-index: 1;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,107,53,.1);
+  border: 1px solid rgba(255,107,53,.3);
+  padding: 8px 16px; border-radius: 50px;
+  font-size: 0.8rem; font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 24px;
+  animation: fadeUp .8s ease;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  font-weight: 700; line-height: 1.05;
+  color: var(--white);
+  margin-bottom: 24px;
+  animation: fadeUp .8s ease .1s both;
+}
+.hero h1 .accent {
+  background: linear-gradient(135deg, var(--accent), var(--accent-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero-desc {
+  font-size: 1.15rem; color: var(--gray-500);
+  max-width: 500px; margin-bottom: 40px;
+  animation: fadeUp .8s ease .2s both;
+}
+.hero-actions {
+  display: flex; gap: 16px; flex-wrap: wrap;
+  animation: fadeUp .8s ease .3s both;
+}
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--accent);
+  color: var(--white);
+  padding: 16px 32px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  border: none; cursor: pointer;
+  transition: all .3s;
+}
+.btn-primary:hover {
+  background: var(--accent-light);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(255,107,53,.4);
+}
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: transparent;
+  border: 2px solid var(--gray-700);
+  color: var(--white);
+  padding: 16px 32px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: all .3s;
+}
+.btn-outline:hover {
+  border-color: var(--accent);
+  background: rgba(255,107,53,.05);
+}
+
+/* Hero Stats */
+.hero-stats {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  animation: fadeUp .8s ease .4s both;
+}
+.stat-card {
+  background: var(--dark);
+  border: 1px solid var(--gray-700);
+  border-radius: 16px;
+  padding: 28px;
+  transition: all .3s;
+}
+.stat-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+}
+.stat-card .value {
+  font-family: var(--font-display);
+  font-size: 2.2rem; font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.stat-card .label {
+  font-size: 0.85rem; color: var(--gray-500);
+}
+
+/* ─── SERVICES ─── */
+.services {
+  padding: 120px 0;
+  position: relative;
+}
+.section-label {
+  font-size: 0.8rem; font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+.section-desc {
+  font-size: 1.05rem;
+  color: var(--gray-500);
+  max-width: 600px;
+  margin-bottom: 60px;
+}
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+.service-card {
+  background: var(--dark);
+  border: 1px solid var(--gray-700);
+  border-radius: 20px;
+  padding: 36px 28px;
+  transition: all .4s;
+  position: relative;
+  overflow: hidden;
+}
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform .4s;
+}
+.service-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(0,0,0,.4);
+}
+.service-card:hover::before { transform: scaleX(1); }
+.service-icon {
+  width: 56px; height: 56px;
+  background: rgba(255,107,53,.1);
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+}
+.service-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--white);
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+.service-card p {
+  font-size: 0.9rem;
+  color: var(--gray-500);
+  line-height: 1.7;
+}
+
+/* ─── FORM ─── */
+.form-section {
+  padding: 120px 0;
+  background: var(--dark);
+}
+.form-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+.form-info .section-desc { margin-bottom: 40px; }
+.info-items { display: flex; flex-direction: column; gap: 28px; }
+.info-item {
+  display: flex; gap: 16px; align-items: flex-start;
+}
+.info-icon {
+  width: 48px; height: 48px; flex-shrink: 0;
+  background: rgba(255,107,53,.1);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+}
+.info-item h4 {
+  font-size: 1rem; color: var(--white);
+  font-weight: 600; margin-bottom: 4px;
+}
+.info-item p { font-size: 0.9rem; color: var(--gray-500); }
+
+.form-card {
+  background: var(--darker);
+  border: 1px solid var(--gray-700);
+  border-radius: 24px;
+  padding: 48px 40px;
+  position: relative;
+}
+.form-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--white);
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+.form-card .form-sub {
+  font-size: 0.95rem;
+  color: var(--gray-500);
+  margin-bottom: 32px;
+}
+.form-group {
+  margin-bottom: 24px;
+}
+.form-group label {
+  display: block;
+  font-size: 0.85rem; font-weight: 600;
+  color: var(--gray-300);
+  margin-bottom: 8px;
+}
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  background: var(--dark);
+  border: 1.5px solid var(--gray-700);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--white);
+  transition: all .3s;
+  outline: none;
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: var(--gray-700);
+}
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--accent);
+  background: rgba(255,107,53,.02);
+}
+.form-group textarea { resize: vertical; min-height: 100px; }
+.btn-submit {
+  width: 100%;
+  background: var(--accent);
+  color: var(--white);
+  border: none;
+  border-radius: 10px;
+  padding: 16px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .3s;
+  margin-top: 8px;
+}
+.btn-submit:hover {
+  background: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(255,107,53,.4);
+}
+.form-success {
+  display: none;
+  text-align: center;
+  padding: 40px 20px;
+}
+.form-success.show { display: block; }
+.form-success .check-circle {
+  width: 80px; height: 80px;
+  background: rgba(52,211,153,.1);
+  border: 2px solid #34d399;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 24px;
+  font-size: 2.5rem;
+  color: #34d399;
+}
+.form-success h4 {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--white);
+  margin-bottom: 12px;
+}
+.form-success p { color: var(--gray-500); font-size: 1rem; }
+
+/* ─── FOOTER ─── */
+.footer {
+  border-top: 1px solid var(--gray-700);
+  padding: 60px 0 30px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+.footer-brand .logo { font-size: 1.5rem; display: inline-block; margin-bottom: 16px; }
+.footer-brand p { font-size: 0.9rem; color: var(--gray-500); max-width: 320px; }
+.footer h4 {
+  font-size: 0.85rem; font-weight: 700;
+  color: var(--white);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+.footer-links { list-style: none; }
+.footer-links li { margin-bottom: 12px; }
+.footer-links a {
+  color: var(--gray-500);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color .3s;
+}
+.footer-links a:hover { color: var(--accent); }
+.footer-bottom {
+  border-top: 1px solid var(--gray-700);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--gray-500);
+}
+
+/* ─── WHATSAPP BUTTON ─── */
+.whatsapp-float {
+  position: fixed;
+  bottom: 30px; right: 30px;
+  width: 60px; height: 60px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 24px rgba(37,211,102,.4);
+  z-index: 999;
+  transition: all .3s;
+  text-decoration: none;
+}
+.whatsapp-float:hover {
+  transform: scale(1.1);
+  box-shadow: 0 12px 32px rgba(37,211,102,.5);
+}
+.whatsapp-float svg { width: 32px; height: 32px; fill: white; }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all .7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 968px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 60px; }
+  .hero-stats { grid-template-columns: repeat(2, 1fr); }
+  .services-grid { grid-template-columns: 1fr; }
+  .form-wrapper { grid-template-columns: 1fr; gap: 60px; }
+  .footer-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .nav-links.open {
+    display: flex; flex-direction: column;
+    position: absolute; top: 100%; left: 0; right: 0;
+    background: var(--dark);
+    padding: 24px;
+    border-bottom: 1px solid var(--gray-700);
+  }
+  .form-card { padding: 36px 28px; }
+  .footer-bottom { flex-direction: column; gap: 8px; }
+}
+</style>
+</head>
+<body>
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a href="#" class="logo">Dhani <span>Finance</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#apply">Apply Now</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="tel:8877905038" class="nav-cta">Call: 8877905038</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge">Trusted Loan Partner</div>
+        <h1>
+          Get Loans<br>
+          <span class="accent">Fast & Easy</span>
+        </h1>
+        <p class="hero-desc">Quick approvals, competitive rates, and flexible repayment options. Dhani Finance makes borrowing simple and stress-free.</p>
+        <div class="hero-actions">
+          <a href="#apply" class="btn-primary">
+            Apply Now
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="tel:8877905038" class="btn-outline">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            Call Now
+          </a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-stats">
+          <div class="stat-card">
+            <div class="value">8.5%</div>
+            <div class="label">Interest From</div>
+          </div>
+          <div class="stat-card">
+            <div class="value">₹50L</div>
+            <div class="label">Max Loan</div>
+          </div>
+          <div class="stat-card">
+            <div class="value">24hr</div>
+            <div class="label">Approval</div>
+          </div>
+          <div class="stat-card">
+            <div class="value">10K+</div>
+            <div class="label">Customers</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-label reveal">Our Services</div>
+    <h2 class="section-title reveal">Loan Products</h2>
+    <p class="section-desc reveal">From personal needs to business growth — we have the right financial solution for you.</p>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg width="28" height="28" fill="none" stroke="#ff6b35" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <h3>Personal Loan</h3>
+        <p>Quick loans for weddings, travel, medical emergencies, or home renovation with minimal documentation.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg width="28" height="28" fill="none" stroke="#ff6b35" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h3>Home Loan</h3>
+        <p>Make your dream home a reality with affordable schemes, lowest interest rates, and longest tenures.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg width="28" height="28" fill="none" stroke="#ff6b35" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+        </div>
+        <h3>Business Loan</h3>
+        <p>Fuel your business growth with collateral-free loans. Fast disbursement with flexible EMI options.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg width="28" height="28" fill="none" stroke="#ff6b35" stroke-width="2" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        </div>
+        <h3>Loan Against Property</h3>
+        <p>Unlock property value with high-value loans at attractive rates while keeping ownership.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg width="28" height="28" fill="none" stroke="#ff6b35" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M16 8l-8 8M8 8h8v8"/></svg>
+        </div>
+        <h3>Vehicle Loan</h3>
+        <p>Drive your dream vehicle home. Competitive rates with up to 100% on-road funding.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg width="28" height="28" fill="none" stroke="#ff6b35" stroke-width="2" viewBox="0 0 24 24"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+        </div>
+        <h3>Education Loan</h3>
+        <p>Invest in your future with loans covering tuition, living expenses, and more.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- FORM -->
+<section class="form-section" id="apply">
+  <div class="container">
+    <div class="form-wrapper">
+      <div class="form-info">
+        <div class="section-label reveal">Apply Now</div>
+        <h2 class="section-title reveal">Get Your Loan<br>Approved Fast</h2>
+        <p class="section-desc reveal">Fill out the form and our team will contact you within 24 hours. No hidden charges, no paperwork hassle.</p>
+        <div class="info-items reveal">
+          <div class="info-item">
+            <div class="info-icon">
+              <svg width="22" height="22" fill="none" stroke="#ff6b35" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div>
+              <h4>Call Us Directly</h4>
+              <p><a href="tel:8877905038" style="color:var(--accent);text-decoration:none;font-weight:600;">8877905038</a> — Mon–Sat, 9AM–7PM</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">
+              <svg width="22" height="22" fill="none" stroke="#ff6b35" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <h4>Quick Processing</h4>
+              <p>Loan approval within 24 hours of submission</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">
+              <svg width="22" height="22" fill="none" stroke="#ff6b35" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <h4>100% Secure</h4>
+              <p>Your data is encrypted and never shared</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card reveal" id="formCard">
+        <div id="loanForm">
+          <h3>Loan Application</h3>
+          <p class="form-sub">Fill in your details to get started</p>
+          <form id="applicationForm">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+            </div>
+            <div class="form-group">
+              <label for="mobile">Mobile Number</label>
+              <input type="tel" id="mobile" name="mobile" placeholder="Enter 10-digit mobile number" pattern="[0-9]{10}" maxlength="10" required>
+            </div>
+            <div class="form-group">
+              <label for="address">Address</label>
+              <textarea id="address" name="address" placeholder="Enter your full address" rows="3" required></textarea>
+            </div>
+            <div class="form-group">
+              <label for="amount">Loan Amount (₹)</label>
+              <input type="text" id="amount" name="amount" placeholder="e.g. 5,00,000" required>
+            </div>
+            <button type="submit" class="btn-submit">Submit Application →</button>
+          </form>
+        </div>
+        <div class="form-success" id="formSuccess">
+          <div class="check-circle">✓</div>
+          <h4>Application Submitted!</h4>
+          <p>Thank you! Our team will contact you shortly.<br>For urgent queries, call <strong style="color:var(--accent)">8877905038</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- FOOTER -->
+<footer class="footer" id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">Dhani <span>Finance</span></a>
+        <p>Your trusted partner for all loan needs. Fast, transparent, and affordable lending solutions to help you achieve your goals.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#services">Our Services</a></li>
+          <li><a href="#apply">Apply for Loan</a></li>
+          <li><a href="/admin.html">Admin Panel</a></li>
+          <li><a href="tel:8877905038">Call: 8877905038</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Loan Types</h4>
+        <ul class="footer-links">
+          <li><a href="#services">Personal Loan</a></li>
+          <li><a href="#services">Home Loan</a></li>
+          <li><a href="#services">Business Loan</a></li>
+          <li><a href="#services">Vehicle Loan</a></li>
+          <li><a href="#services">Education Loan</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Dhani Finance. All rights reserved.</span>
+      <span>Call: <a href="tel:8877905038" style="color:var(--accent);text-decoration:none;">8877905038</a></span>
+    </div>
+  </div>
+</footer>
+<!-- WHATSAPP -->
+<a href="https://wa.me/918877905038?text=Hi%2C%20I%20am%20interested%20in%20a%20loan" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M16.004 0h-.008C7.174 0 0 7.176 0 16c0 3.5 1.128 6.744 3.046 9.378L1.054 31.29l6.118-1.958A15.915 15.915 0 0016.004 32C24.826 32 32 24.822 32 16S24.826 0 16.004 0zm9.31 22.588c-.39 1.1-1.932 2.014-3.164 2.28-.844.18-1.946.324-5.656-1.216-4.748-1.97-7.804-6.78-8.038-7.094-.226-.314-1.88-2.506-1.88-4.778 0-2.274 1.19-3.394 1.612-3.86.39-.43 1.028-.614 1.64-.614.196 0 .374.01.532.018.462.02.694.046.998.77.38.908 1.306 3.186 1.42 3.42.114.234.226.546.07.86-.148.322-.278.464-.512.734-.234.27-.456.476-.69.766-.214.252-.454.522-.192.984.262.454 1.164 1.916 2.5 3.106 1.718 1.526 3.17 1.998 3.618 2.222.352.176.772.14 1.044-.148.344-.366.768-.974 1.2-1.574.308-.43.696-.484 1.078-.334.388.144 2.452 1.158 2.872 1.368.42.21.7.314.802.49.1.176.1 1.018-.29 2.118z"/></svg>
+</a>
+<script>
+// Navbar scroll
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Mobile menu
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => navLinks.classList.remove('open'));
+});
+
+// Scroll reveal
+const revealElements = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+revealElements.forEach(el => revealObserver.observe(el));
+
+// Loan amount formatting (Indian)
+const amountInput = document.getElementById('amount');
+amountInput.addEventListener('input', function() {
+  let val = this.value.replace(/[^0-9]/g, '');
+  if (val) val = parseInt(val).toLocaleString('en-IN');
+  this.value = val;
+});
+
+// Mobile number — digits only
+const mobileInput = document.getElementById('mobile');
+mobileInput.addEventListener('input', function() {
+  this.value = this.value.replace(/[^0-9]/g, '');
+});
+
+// Form submission
+document.getElementById('applicationForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  
+  const name = document.getElementById('name').value.trim();
+  const mobile = document.getElementById('mobile').value.trim();
+  const address = document.getElementById('address').value.trim();
+  const amount = document.getElementById('amount').value.trim();
+  
+  if (!name || !mobile || !address || !amount) {
+    alert('Please fill in all fields.');
+    return;
+  }
+  if (mobile.length !== 10) {
+    alert('Please enter a valid 10-digit mobile number.');
+    return;
+  }
+  
+  try {
+    const res = await fetch('/api/apply', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, mobile, address, loan_amount: amount })
+    });
+    
+    const data = await res.json();
+    if (data.success) {
+      document.getElementById('loanForm').style.display = 'none';
+      document.getElementById('formSuccess').classList.add('show');
+    } else {
+      alert(data.error || 'Submission failed. Please try again.');
+    }
+  } catch (err) {
+    alert('Network error. Please try again.');
+  }
+});
+</script>
+</body>
+</html>
